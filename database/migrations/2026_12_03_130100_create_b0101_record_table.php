@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('b0101_record', function (Blueprint $table) {
+            $table->id();
+            $table->string('dish_name');
+            $table->string('course_name');
+            $table->decimal('menu_price', 12, 2)->default(0);
+            $table->text('recipe_note')->nullable();
+            $table->string('ticket_no');
+            $table->dateTime('window_start')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('b0101_record');
+    }
+};
